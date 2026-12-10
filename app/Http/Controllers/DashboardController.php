@@ -1,8 +1,12 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Enums\AdvertStatus;
-use App\Models\{Advert, AdvertService, ExportLog, User};
+use App\Models\Advert;
+use App\Models\AdvertService;
+use App\Models\ExportLog;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 
 class DashboardController extends Controller
@@ -18,7 +22,9 @@ class DashboardController extends Controller
         $month = CarbonImmutable::now('Asia/Almaty')->startOfMonth();
         $revenue = AdvertService::where('created_at', '>=', $month->utc())->where('created_at', '<', $month->addMonth()->utc())
             ->selectRaw('type, SUM(price) total')->groupBy('type')->pluck('total', 'type');
-        $exports = ExportLog::with('moderator')->latest('id')->limit(5)->get();
+        $exports = ExportLog::join('users', 'users.id', '=', 'export_logs.moderator_id')
+            ->select('export_logs.*', 'users.name as moderator_name')->orderByDesc('export_logs.id')->limit(5)->get();
+
         return view('dashboard', compact('statuses', 'roles', 'top', 'active', 'revenue', 'exports'));
     }
 }

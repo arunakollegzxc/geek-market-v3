@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Enums\AdvertStatus;
@@ -13,9 +14,13 @@ class AdvertStatusService
     {
         DB::transaction(function () use ($advert, $moderator, $data) {
             $locked = Advert::whereKey($advert->id)->lockForUpdate()->firstOrFail();
-            if ($locked->status->value !== $data['original_status']) throw ValidationException::withMessages(['status' => 'Статус объявления уже изменён другим модератором']);
+            if ($locked->status->value !== $data['original_status']) {
+                throw ValidationException::withMessages(['status' => 'Статус объявления уже изменён другим модератором']);
+            }
             $target = AdvertStatus::from($data['status']);
-            if (! in_array($target, $locked->status->transitions(), true)) throw ValidationException::withMessages(['status' => 'Недопустимый переход статуса.']);
+            if (! in_array($target, $locked->status->transitions(), true)) {
+                throw ValidationException::withMessages(['status' => 'Недопустимый переход статуса.']);
+            }
             if ($target === AdvertStatus::Published) {
                 app(PublicationRule::class)->ensureAllowed($locked);
                 $locked->published_at ??= now();

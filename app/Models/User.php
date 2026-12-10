@@ -3,8 +3,11 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Role;
+use App\Support\LoginNormalizer;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -46,17 +49,17 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'role' => \App\Enums\Role::class,
+            'role' => Role::class,
         ];
     }
 
-    public function adverts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function adverts(): HasMany
     {
         return $this->hasMany(Advert::class);
     }
 
     public function getFormattedPhoneAttribute(): string
     {
-        return \App\Support\LoginNormalizer::formatPhone($this->phone);
+        return LoginNormalizer::formatPhone($this->phone);
     }
 }

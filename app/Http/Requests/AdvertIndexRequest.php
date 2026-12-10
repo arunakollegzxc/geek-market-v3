@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Requests;
 
 use App\Enums\AdvertStatus;
@@ -7,11 +8,18 @@ use Illuminate\Validation\Rule;
 
 class AdvertIndexRequest extends FormRequest
 {
-    public function authorize(): bool { return $this->user()->can('access-admin'); }
+    public function authorize(): bool
+    {
+        return $this->user()->can('access-admin');
+    }
+
     protected function prepareForValidation(): void
     {
-        if ($this->has('status') && is_string($this->status)) $this->merge(['status' => [$this->status]]);
+        if ($this->has('status') && is_string($this->status)) {
+            $this->merge(['status' => [$this->status]]);
+        }
     }
+
     public function rules(): array
     {
         return [

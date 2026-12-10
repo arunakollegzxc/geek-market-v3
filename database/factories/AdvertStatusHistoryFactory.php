@@ -1,8 +1,11 @@
 <?php
+
 namespace Database\Factories;
 
-use App\Enums\{AdvertStatus, Role};
-use App\Models\{Advert, User};
+use App\Enums\AdvertStatus;
+use App\Enums\Role;
+use App\Models\Advert;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AdvertStatusHistoryFactory extends Factory

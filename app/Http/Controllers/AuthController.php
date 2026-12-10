@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Enums\Role;
@@ -13,7 +14,11 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function create() { return view('auth.login'); }
+    public function create()
+    {
+        return view('auth.login');
+    }
+
     public function store(LoginRequest $request)
     {
         $login = LoginNormalizer::login($request->validated('login'));
@@ -31,20 +36,25 @@ class AuthController extends Controller
             RateLimiter::hit($key, 300);
             if (RateLimiter::attempts($key) === 4) {
                 RateLimiter::clear($key);
-                for ($i = 0; $i < 4; $i++) RateLimiter::hit($key, 300);
+                for ($i = 0; $i < 4; $i++) {
+                    RateLimiter::hit($key, 300);
+                }
             }
             throw ValidationException::withMessages(['login' => 'Неверный логин или пароль']);
         }
         RateLimiter::clear($key);
         Auth::login($user);
         $request->session()->regenerate();
+
         return redirect()->intended(route('dashboard'));
     }
+
     public function destroy(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }

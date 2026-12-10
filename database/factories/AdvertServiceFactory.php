@@ -1,8 +1,11 @@
 <?php
+
 namespace Database\Factories;
 
-use App\Enums\{Role, ServiceType};
-use App\Models\{Advert, User};
+use App\Enums\Role;
+use App\Enums\ServiceType;
+use App\Models\Advert;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AdvertServiceFactory extends Factory

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\Advert;
@@ -13,10 +14,14 @@ class PublicationRule
         if (bccomp($advert->price, '0.00', 2) === 0 && $advert->category->slug !== 'free' && $advert->category->parent?->slug !== 'free') {
             return 'Бесплатное объявление можно опубликовать только в категории „Отдам даром“ или её подкатегориях';
         }
+
         return null;
     }
+
     public function ensureAllowed(Advert $advert): void
     {
-        if ($error = $this->error($advert)) throw ValidationException::withMessages(['status' => $error]);
+        if ($error = $this->error($advert)) {
+            throw ValidationException::withMessages(['status' => $error]);
+        }
     }
 }

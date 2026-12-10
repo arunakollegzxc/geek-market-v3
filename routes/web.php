@@ -1,6 +1,13 @@
 <?php
 
-use App\Http\Controllers\{AdvertController, AuthController, CategoryController, DashboardController, ExportController, ServiceController, StatusController, UserController};
+use App\Http\Controllers\AdvertController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\StatusController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureModerator;
 use Illuminate\Support\Facades\Route;
 

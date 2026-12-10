@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\ExportLog;
@@ -12,6 +13,7 @@ class AdvertExportService
     public function download(array $filters, User $moderator)
     {
         $filename = 'export_adverts_'.now('Asia/Almaty')->format('Y-m-d_H-i').'.csv';
+
         return response()->streamDownload(function () use ($filters, $moderator) {
             DB::connection()->disableQueryLog();
             $stream = fopen('php://output', 'wb');

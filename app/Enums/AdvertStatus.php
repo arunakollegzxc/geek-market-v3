@@ -25,4 +25,11 @@ enum AdvertStatus: string
             self::Declined => [],
         };
     }
+
+    public function icon(): string
+    {
+        return match ($this) {
+            self::Moderation => '◷', self::Published => '✓', self::Declined => '×'
+        };
+    }
 }
