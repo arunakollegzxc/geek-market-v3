@@ -1,0 +1,66 @@
+{
+    "date": "2026-12-11T01:57:24+05:00",
+    "mysql": "8.4.8",
+    "database": "geek_market_v3",
+    "counts": {
+        "users": 105,
+        "moderators": 2,
+        "categories": 22,
+        "adverts": 1008
+    },
+    "checks": {
+        "seed_counts": true,
+        "user_id_5": true,
+        "literal_search_fixture": true,
+        "exact_csv_fixture": true,
+        "empty_category": true,
+        "exactly_two_declined": true,
+        "two_accessories": true,
+        "p3_fixtures_on_moderation": true,
+        "no_invalid_free_publications": true,
+        "only_variant_3_services": true,
+        "four_service_states": true
+    },
+    "service_states": [
+        "Отключена вручную",
+        "Активна",
+        "Запланирована",
+        "Истекла"
+    ],
+    "query": "select * from `adverts` where `status` in (?) and (`category_id` = ? or exists (select * from `categories` where `adverts`.`category_id` = `categories`.`id` and `parent_id` = ?)) order by `created_at` desc, `id` desc limit 20",
+    "bindings": [
+        "published",
+        1,
+        1
+    ],
+    "explain": [
+        {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "adverts",
+            "partitions": null,
+            "type": "index",
+            "possible_keys": "adverts_category_id_foreign,adverts_status_category_id_created_at_id_index",
+            "key": "adverts_created_at_id_index",
+            "key_len": "13",
+            "ref": null,
+            "rows": 58,
+            "filtered": 34.148826599121094,
+            "Extra": "Using where; Backward index scan"
+        },
+        {
+            "id": 2,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "categories",
+            "partitions": null,
+            "type": "eq_ref",
+            "possible_keys": "PRIMARY,categories_parent_id_foreign",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "geek_market_v3.adverts.category_id",
+            "rows": 1,
+            "filtered": 13.636363983154297,
+            "Extra": "Using where"
+        }
+    ]
+}
