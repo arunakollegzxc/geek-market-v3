@@ -1,59 +1,157 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Geek Market — Гик-барахолка
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Учебная админ-панель модератора, **вариант №3**. Требования взяты из всех 12 страниц `Admin_adverts.pdf`. Интерфейс на русском: Blade, обычные CSS и JavaScript. React, Vue, Filament не используются.
 
-## About Laravel
+## Стек
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 12.77, MySQL 8, PHP 8.4 в проверенном окружении OSPanel.
+- Требование задания PHP 8.2+ соблюдено; текущий `composer.lock` содержит зависимости, которым нужен **PHP 8.4.1+**. Для воспроизводимой установки используйте PHP 8.4, не запускайте этот lock-файл через PHP 8.2/8.3.
+- PHPUnit, Laravel Pint, Laravel Debugbar (только локальная разработка).
+- Даты приложения и MySQL-соединения — UTC; отображение и календарные границы — `Asia/Almaty`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Установка
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Нужны PHP с расширениями pdo_mysql, mbstring, xml, intl, bcmath, fileinfo, openssl, curl, zip; Composer и MySQL 8. Node.js для интерфейса не требуется: CSS/JS лежат в `public` и подключаются без Vite.
 
-## Learning Laravel
+```sh
+composer install
+cp .env.example .env
+cp .env.testing.example .env.testing
+php artisan key:generate
+php artisan key:generate --env=testing
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+В PowerShell вместо `cp` можно использовать `Copy-Item`. Для установленного OSPanel:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```powershell
+$env:Path = 'C:\OSPanel\modules\PHP-8.4;C:\OSPanel\modules\MySQL-8.4\bin;' + $env:Path
+php -v
+```
 
-## Laravel Sponsors
+Если Composer/Pint сообщает о недоступном временном каталоге OSPanel, создайте `tmp` в проекте и запускайте PHP с `-d sys_temp_dir=C:/OSPanel/home/geek-market-v3/tmp`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Создайте **только две отдельные учебные базы** (это создание баз, таблицы создаются исключительно миграциями):
 
-### Premium Partners
+```sql
+CREATE DATABASE geek_market_v3 CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE geek_market_v3_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Настройки `.env`:
 
-## Contributing
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=geek_market_v3
+DB_USERNAME=root
+DB_PASSWORD=
+SESSION_DRIVER=file
+CACHE_STORE=file
+APP_LOCALE=ru
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+На этом компьютере рабочий MySQL OSPanel находится на **127.0.1.31:3306**; это значение уже установлено в локальных `.env` и `.env.testing`. Они не добавлены в Git. В `.env.testing` обязательно укажите `DB_DATABASE=geek_market_v3_test`, `APP_ENV=testing`, `DEBUGBAR_ENABLED=false`. PHPUnit не переопределяет БД на SQLite или основную базу. `Tests/TestCase.php` останавливает тесты при любом подключении, кроме MySQL `geek_market_v3_test`.
 
-## Code of Conduct
+Перед первой инициализацией убедитесь, что `geek_market_v3` предназначена только для этого проекта. `migrate:fresh` удаляет таблицы выбранной базы:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```sh
+php artisan config:clear
+php artisan migrate:fresh --seed
+php artisan serve --host=127.0.0.1 --port=8003
+```
 
-## Security Vulnerabilities
+Открыть [панель модератора](http://127.0.0.1:8003/admin). Для OSPanel настройте document root на `public`. Символическая ссылка `storage:link` для контрольных фотографий не нужна: локальная SVG-заглушка находится в `public/images`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Контрольные аккаунты
 
-## License
+| Аккаунт | Email | Телефон | Пароль | Доступ |
+|---|---|---|---|---|
+| Алексей Миронов | moderator@geek.test | +7 (700) 000-00-01 | Geek#2026 | Модератор |
+| Мария Соколова | moderator2@geek.test | +7 (700) 000-00-03 | Geek#2026 | Модератор |
+| Данияр Садыков | user@geek.test | +7 (700) 000-00-02 | Geek#2026 | Вход запрещён |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Пароль одинаковый только у учебных данных. Телефон хранится как `7XXXXXXXXXX`; email при входе и поиске очищается и приводится к нижнему регистру. После четырёх ошибок для нормализованного логина и IP действует блокировка пять минут, в сообщении показаны минуты и секунды. При успехе сессия пересоздаётся. Выход — POST с CSRF. Потеря роли прекращает сессию на следующем запросе.
+
+## Что реализовано
+
+- Миграции, индексы, внешние ключи с явным ON DELETE; модели, связи, фабрики всех семи предметных таблиц. Денежные поля DECIMAL(10,2). Роли, статусы и типы услуг — Backed Enum с casts.
+- Form Request, Gate и Policy; бизнес-логика в Service, изменения нескольких таблиц в транзакциях.
+- Общая шапка, активный раздел, счётчик модерации, имя модератора. Главная: GROUP BY по всем статусам, роли, SQL-топ 7 по просмотрам в полные сутки, активные услуги, месячная выручка, пять последних экспортов.
+- CRUD двухуровневых категорий, дерево, счётчики с учётом детей, транслитерация, суффиксы slug и сохранение slug при переименовании. Запрет третьего уровня, циклов и переноса ветки; удаление защищено сервисом и БД.
+- Уникальность названий у одного родителя обеспечена `UNIQUE(parent_key, name)`, где генерируемое `parent_key = COALESCE(parent_id, 0)` защищает и корневые категории.
+- Пользователи: точный поиск ID/телефон/email, сортировка через withCount, карточка и статистика статусов. `5abc` не превращается в ID 5.
+- Объявления: все фильтры через И, корневая категория с детьми, поиск каждого слова по разным полям, буквальные `%` и `_`, сортировка с дополнительным ID. Один `AdvertQuery` для списка и экспорта.
+- Серверная пагинация 20 строк с сохранением параметров; дерево категорий пагинируется по 20 корневых узлов с их детьми. История и услуги в карточке имеют независимые страницы по 20 записей.
+- Список объявлений укладывается в **8 SQL-запросов вместе с настоящей сессионной авторизацией**. Фото — коррелированный подзапрос, родитель категории — JOIN в eager load; связи загружаются заранее.
+- Карточка с фотографиями и увеличением, автором, статистикой, историей и всеми состояниями услуг. Допустимы только moderation → published/declined и published → declined. Проверка исходного статуса и запись — под lockForUpdate.
+- П3: нулевая цена допускает публикацию только в `free` и её детях. Название категории не заменяет slug. Отказ возвращает 422 как для JSON, так и для обычного HTML POST; статус, дата и история не меняются. Создание и хранение бесплатных moderation/declined разрешены.
+- Только услуги варианта 3: **top — 1 день/300 ₸, urgent — 7 дней/1000 ₸, badge — 14 дней/1500 ₸**, тарифы в `config/services_tariffs.php`. Единый active(): начало ≤ сейчас < окончание, нет отключения. Продления без наложений, отмена будущих продлений при отключении, сохранение цены и автора. Конкурентные операции используют блокировку объявления.
+- Потоковый CSV со всеми отфильтрованными страницами: UTF-8 BOM, `;`, дата Y-m-d, десять столбцов, fputcsv. Пакеты по 250, keyset по выбранному полю + ID, snapshot-транзакция, журнал фактического числа строк. Debugbar выключается для экспорта.
+- Светлый адаптивный интерфейс с зелёными и графитовыми акцентами, цветными статусами/услугами, SVG, ошибками, подтверждениями удаления, пустыми состояниями, сбросом фильтров.
+
+## Сидеры и контрольные записи
+
+Обычный сидер создаёт **105 пользователей (2 модератора, 103 обычных), 22 категории, 1008 объявлений**, фото, историю, услуги. Нагрузочные данные в него не включены.
+
+| Контроль | Где найти после fresh --seed |
+|---|---|
+| Пользователь ID 5 | `/admin/users/5` |
+| П3: бесплатное в free | Объявление ID 1, moderation |
+| П3: бесплатное в ребёнке free | ID 2, moderation |
+| П3: бесплатное вне free | ID 3, moderation; публикация запрещена |
+| П3: платное в обычной категории | ID 4, moderation |
+| Буквальные `%` и `_` | ID 5: «Скидка 100% на набор_LEGO» |
+| Точный многострочный текст CSV | ID 6: «Коллекционный набор: проверка CSV» |
+| Четыре состояния услуг | ID 6 |
+| Только отклонённые | Категория с ровно двумя declined, объявления ID 7 и 8 |
+| Пустая категория | Нет объявлений и детей, можно удалить |
+| Аксессуары | Дети LEGO и Настольных игр, разные slug |
+
+Остальные объявления имеют положительные цены; случайная фабрика не нарушает контрольные категории и П3.
+
+## Проверки
+
+```sh
+php artisan test
+php artisan route:list --except-vendor
+php vendor/bin/pint --test app bootstrap/app.php config database routes tests scripts
+php scripts/verify.php
+```
+
+На 11.12.2026 выполнено: **49 тестов, 201 assertion**, успешный `migrate:fresh --seed`, маршруты, компиляция Blade, реальный вход в браузере, буквальный поиск и предупреждение П3. `docs/verification.json` содержит результаты проверки сидера и реальный EXPLAIN фильтра статуса и категории. PHPUnit проверяет нормализацию, одинаковые ошибки, блокировку и IP, роли, переходы и конфликт, услуги, ограничения категорий, поиск, CSV, пакетные границы, лимит SQL, П3 и календарные границы Almaty.
+
+Нагрузочная проверка выполняется **только в тестовой БД**:
+
+```sh
+php artisan migrate:fresh --seed --env=testing
+php -d memory_limit=128M artisan market:benchmark-export --env=testing
+```
+
+Команда проверяет имя БД и окружение, добавляет 50 000 строк через отдельный LoadTestSeeder, выгружает всё с сортировкой по цене и просмотрам, сверяет CSV с порядком ID в БД и журналом. Результат — `storage/logs/load-benchmark.json`. Повторный запуск добавит ещё 50 000 строк; для повторяемого измерения сначала пересоздайте только тестовую БД. Проверки не запускаются параллельно с PHPUnit.
+
+Сохранённый результат — `docs/load-benchmark.json`: первый прогон 50 000 вставок за 5,512 с; 51 008 строк экспорта за 9,612 с по цене и 10,033 с по просмотрам; пик 16 МБ при лимите 128 МБ. Дополнительно порядок каждого ID проверяется обновлённой командой; итоговые измерения смотрите в JSON.
+
+## Дамп и ER-диаграмма
+
+- `database/DB_DUMP.sql` — настоящий mysqldump **geek_market_v3 после fresh --seed**, без LoadTestSeeder.
+- `database/ERD.png` — схема всех 15 таблиц (включая служебные Laravel), 97 полей, 11 внешних ключей. У каждого FK указаны цель и ON DELETE.
+- `database/schema.json` — точные поля, индексы, FK из information_schema, позволяет проверить диаграмму.
+
+Пересоздание снимков, если миграции изменились:
+
+```sh
+php scripts/schema.php
+python scripts/render_erd.py
+mysqldump -h 127.0.0.1 -u root --single-transaction --no-tablespaces --set-gtid-purged=OFF --default-character-set=utf8mb4 --result-file=database/DB_DUMP.sql geek_market_v3
+```
+
+Для диаграммы нужен Python + Pillow, на Windows используются Segoe UI и Consolas. Экспорт SQL не создаёт таблицы в обход миграций; это артефакт сдачи. Основной способ развёртывания — миграции.
+
+## Ограничения и оставшиеся действия
+
+Все обязательные функциональные разделы варианта 3 реализованы. Деплой на внешний сервер и отправка репозитория преподавателю не выполнялись: это локальный проект. Git remote не менялся, история не переписывалась, `.env`, `.env.testing`, vendor, node_modules и локальные данные MySQL не коммитятся.
+
+Проверка конфликтов в автотестах моделирует устаревшую форму; отдельный стресс-тест двух реальных параллельных MySQL-соединений не проводился. Блокировки строк реализованы в сервисах. EXPLAIN отражает выбор оптимизатора на учебных данных: для фильтра с корнем и детьми используется индекс created_at/id и eq_ref по категории; наличие составного индекса не гарантирует его выбор.
+
+Вручную остаётся подготовиться к защите по `DEFENSE.md`, запустить сервер при следующем открытии проекта и при необходимости отправить существующий репозиторий в свой remote. Дополнительные правила других вариантов отсутствуют.
