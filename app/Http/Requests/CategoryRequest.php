@@ -18,6 +18,7 @@ class CategoryRequest extends FormRequest
     public function after(): array
     {
         return [function ($validator) {
+            if ($validator->errors()->isNotEmpty()) return;
             $category = $this->route('category');
             if (! $category instanceof Category) return;
             if ((string) $this->parent_id === (string) $category->id) $validator->errors()->add('parent_id', 'Категория не может быть собственным родителем.');

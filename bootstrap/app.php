@@ -14,5 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Illuminate\Validation\ValidationException $exception, \Illuminate\Http\Request $request) {
+            if ($request->routeIs('adverts.status') && ! $request->expectsJson()) {
+                return response()->view('errors.validation', ['messages' => $exception->errors(), 'advert' => $request->route('advert')], 422);
+            }
+        });
     })->create();

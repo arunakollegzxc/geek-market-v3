@@ -25,7 +25,7 @@ class AuthController extends Controller
         $field = LoginNormalizer::phone($login) ? 'phone' : 'email';
         $user = User::where($field, $login)->first();
         // Always do a password check, including for an unknown account.
-        $valid = Hash::check($request->validated('password'), $user?->password ?? '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi');
+        $valid = Hash::check($request->validated('password'), $user?->password ?? '$2y$12$.hemSHV0X6VNcNfDg5zjF.HSpE9hIYK8y0bHNzwd.g8NqJCug8ZgC');
         if (! $user || ! $valid || $user->role !== Role::Moderator) {
             // The five-minute lock starts at the fourth failure, not the first.
             RateLimiter::hit($key, 300);
