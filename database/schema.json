@@ -1,0 +1,1372 @@
+{
+    "database": "geek_market_v3",
+    "columns": [
+        {
+            "TABLE_NAME": "advert_photos",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_photos",
+            "COLUMN_NAME": "advert_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_photos",
+            "COLUMN_NAME": "path",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_photos",
+            "COLUMN_NAME": "sort_order",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "advert_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "type",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "starts_at",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "ends_at",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "price",
+            "COLUMN_TYPE": "decimal(10,2)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "connected_by",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "disabled_at",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "disabled_by",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "updated_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "advert_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "moderator_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "from_status",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "to_status",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "reason",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "user_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "category_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "title",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "description",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "price",
+            "COLUMN_TYPE": "decimal(10,2) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "views",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "status",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "published_at",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "updated_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "cache",
+            "COLUMN_NAME": "key",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "cache",
+            "COLUMN_NAME": "value",
+            "COLUMN_TYPE": "mediumtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "cache",
+            "COLUMN_NAME": "expiration",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "cache_locks",
+            "COLUMN_NAME": "key",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "cache_locks",
+            "COLUMN_NAME": "owner",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "cache_locks",
+            "COLUMN_NAME": "expiration",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "parent_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "name",
+            "COLUMN_TYPE": "varchar(150)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "slug",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "UNI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "parent_key",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "STORED GENERATED",
+            "GENERATION_EXPRESSION": "coalesce(`parent_id`,0)"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "updated_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "COLUMN_NAME": "moderator_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "COLUMN_NAME": "filters",
+            "COLUMN_TYPE": "json",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "COLUMN_NAME": "row_count",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "uuid",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "UNI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "connection",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "queue",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "payload",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "exception",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "COLUMN_NAME": "failed_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "DEFAULT_GENERATED",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "name",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "total_jobs",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "pending_jobs",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "failed_jobs",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "failed_job_ids",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "options",
+            "COLUMN_TYPE": "mediumtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "cancelled_at",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "COLUMN_NAME": "finished_at",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "queue",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "payload",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "attempts",
+            "COLUMN_TYPE": "tinyint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "reserved_at",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "available_at",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "migrations",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "int unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "migrations",
+            "COLUMN_NAME": "migration",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "migrations",
+            "COLUMN_NAME": "batch",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "password_reset_tokens",
+            "COLUMN_NAME": "email",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "password_reset_tokens",
+            "COLUMN_NAME": "token",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "password_reset_tokens",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "user_id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "ip_address",
+            "COLUMN_TYPE": "varchar(45)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "user_agent",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "payload",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "last_activity",
+            "COLUMN_TYPE": "int",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "id",
+            "COLUMN_TYPE": "bigint unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "name",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "email",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "UNI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "email_verified_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "password",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "remember_token",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "created_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "updated_at",
+            "COLUMN_TYPE": "timestamp",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "phone",
+            "COLUMN_TYPE": "varchar(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "UNI",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        },
+        {
+            "TABLE_NAME": "users",
+            "COLUMN_NAME": "role",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": "",
+            "GENERATION_EXPRESSION": ""
+        }
+    ],
+    "foreign_keys": [
+        {
+            "TABLE_NAME": "advert_photos",
+            "COLUMN_NAME": "advert_id",
+            "REFERENCED_TABLE_NAME": "adverts",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "advert_id",
+            "REFERENCED_TABLE_NAME": "adverts",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "connected_by",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "COLUMN_NAME": "disabled_by",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "advert_id",
+            "REFERENCED_TABLE_NAME": "adverts",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "COLUMN_NAME": "moderator_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "category_id",
+            "REFERENCED_TABLE_NAME": "categories",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "COLUMN_NAME": "user_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "COLUMN_NAME": "parent_id",
+            "REFERENCED_TABLE_NAME": "categories",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "COLUMN_NAME": "moderator_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "user_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "SET NULL"
+        }
+    ],
+    "indexes": [
+        {
+            "TABLE_NAME": "advert_photos",
+            "INDEX_NAME": "advert_photos_advert_id_sort_order_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "advert_id"
+        },
+        {
+            "TABLE_NAME": "advert_photos",
+            "INDEX_NAME": "advert_photos_advert_id_sort_order_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "sort_order"
+        },
+        {
+            "TABLE_NAME": "advert_photos",
+            "INDEX_NAME": "advert_photos_advert_id_sort_order_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "advert_photos",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_advert_id_type_disabled_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "advert_id"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_advert_id_type_disabled_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "type"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_advert_id_type_disabled_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "disabled_at"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_advert_id_type_disabled_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 4,
+            "COLUMN_NAME": "ends_at"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_connected_by_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "connected_by"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_created_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "created_at"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_disabled_at_starts_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "disabled_at"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_disabled_at_starts_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "starts_at"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_disabled_at_starts_at_ends_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "ends_at"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "advert_services_disabled_by_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "disabled_by"
+        },
+        {
+            "TABLE_NAME": "advert_services",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "INDEX_NAME": "advert_status_history_advert_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "advert_id"
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "INDEX_NAME": "advert_status_history_created_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "created_at"
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "INDEX_NAME": "advert_status_history_moderator_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "moderator_id"
+        },
+        {
+            "TABLE_NAME": "advert_status_history",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_category_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "category_id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_created_at_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "created_at"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_created_at_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_price_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "price"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_price_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_status_category_id_created_at_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "status"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_status_category_id_created_at_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "category_id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_status_category_id_created_at_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "created_at"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_status_category_id_created_at_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 4,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_user_id_status_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "user_id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_user_id_status_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "status"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_views_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "views"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "adverts_views_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "adverts",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "cache",
+            "INDEX_NAME": "cache_expiration_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "expiration"
+        },
+        {
+            "TABLE_NAME": "cache",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "key"
+        },
+        {
+            "TABLE_NAME": "cache_locks",
+            "INDEX_NAME": "cache_locks_expiration_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "expiration"
+        },
+        {
+            "TABLE_NAME": "cache_locks",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "key"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "INDEX_NAME": "categories_parent_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "parent_id"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "INDEX_NAME": "categories_parent_key_name_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "parent_key"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "INDEX_NAME": "categories_parent_key_name_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "name"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "INDEX_NAME": "categories_slug_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "slug"
+        },
+        {
+            "TABLE_NAME": "categories",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "INDEX_NAME": "export_logs_created_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "created_at"
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "INDEX_NAME": "export_logs_moderator_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "moderator_id"
+        },
+        {
+            "TABLE_NAME": "export_logs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "INDEX_NAME": "failed_jobs_uuid_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "uuid"
+        },
+        {
+            "TABLE_NAME": "failed_jobs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "job_batches",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "INDEX_NAME": "jobs_queue_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "queue"
+        },
+        {
+            "TABLE_NAME": "jobs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "migrations",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "password_reset_tokens",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "email"
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "INDEX_NAME": "sessions_last_activity_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "last_activity"
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "INDEX_NAME": "sessions_user_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "user_id"
+        },
+        {
+            "TABLE_NAME": "users",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id"
+        },
+        {
+            "TABLE_NAME": "users",
+            "INDEX_NAME": "users_email_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "email"
+        },
+        {
+            "TABLE_NAME": "users",
+            "INDEX_NAME": "users_phone_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "phone"
+        },
+        {
+            "TABLE_NAME": "users",
+            "INDEX_NAME": "users_role_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "role"
+        }
+    ]
+}
