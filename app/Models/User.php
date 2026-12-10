@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'role',
     ];
 
     /**
@@ -44,6 +46,17 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => \App\Enums\Role::class,
         ];
+    }
+
+    public function adverts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Advert::class);
+    }
+
+    public function getFormattedPhoneAttribute(): string
+    {
+        return \App\Support\LoginNormalizer::formatPhone($this->phone);
     }
 }
