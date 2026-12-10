@@ -2,6 +2,7 @@
 namespace App\Queries;
 
 use App\Models\Advert;
+use App\Models\AdvertPhoto;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -39,6 +40,8 @@ class AdvertQuery
     }
     public function forList(array $filters): Builder
     {
-        return $this->build($filters)->with(['user', 'category.parent', 'firstPhoto', 'activeServices']);
+        return $this->build($filters)
+            ->addSelect(['first_photo_path' => AdvertPhoto::select('path')->whereColumn('advert_id', 'adverts.id')->orderBy('sort_order')->orderBy('id')->limit(1)])
+            ->with(['user', 'category' => fn ($q) => $q->leftJoin('categories as parent', 'parent.id', '=', 'categories.parent_id')->select('categories.*', 'parent.name as parent_name'), 'activeServices']);
     }
 }

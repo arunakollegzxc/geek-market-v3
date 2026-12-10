@@ -17,6 +17,7 @@ class Category extends Model
 
     public function getFullNameAttribute(): string
     {
+        if (array_key_exists('parent_name', $this->attributes)) return ($this->parent_name ? $this->parent_name.' / ' : '').$this->name;
         return ($this->parent ? $this->parent->name.' / ' : '').$this->name;
     }
 }
