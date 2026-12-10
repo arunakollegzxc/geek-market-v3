@@ -8,7 +8,7 @@
 </div>
 </div>
 <section class="card detail-card">
-<div class="alert error" role="alert">@foreach($messages as $errors)@foreach($errors as $message)<p>{{ $message }}</p>
+<div class="alert error" role="alert">@foreach($messages as $fieldMessages)@foreach($fieldMessages as $message)<p>{{ $message }}</p>
 @endforeach
 @endforeach
 </div>

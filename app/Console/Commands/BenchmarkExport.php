@@ -49,11 +49,17 @@ class BenchmarkExport extends Command
             ob_end_flush();
             rewind($handle);
             fgetcsv($handle, 0, ';', '"', '');
+            $expected = DB::table('adverts')->orderBy($field, $direction)->orderBy('id', $direction)->select('id')->lazy(500)->getIterator();
+            $expected->rewind();
             while (($row = fgetcsv($handle, 0, ';', '"', '')) !== false) {
                 if (count($row) !== 10) {
                     throw new \RuntimeException('CSV: неверное число столбцов.');
                 }
-                // Price is in CSV; views ordering is separately checked by matching the DB ID stream.
+                if (! $expected->valid() || (int) $row[0] !== $expected->current()->id) {
+                    throw new \RuntimeException('CSV: порядок ID не совпал с сортировкой БД.');
+                }
+                $expected->next();
+                // Also verify the visible price and stable ID directly from the CSV.
                 if ($field === 'price') {
                     $key = [(int) str_replace('.', '', $row[3]), (int) $row[0]];
                     if ($previous !== null && $previous > $key) {

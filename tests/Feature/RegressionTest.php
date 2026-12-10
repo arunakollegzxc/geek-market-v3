@@ -10,6 +10,7 @@ use App\Models\AdvertService;
 use App\Models\Category;
 use App\Models\ExportLog;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -56,7 +57,7 @@ class RegressionTest extends TestCase
 
     public function test_monthly_revenue_uses_almaty_month_boundaries_in_utc(): void
     {
-        $this->travelTo(\Carbon\Carbon::parse('2026-12-15 10:00:00', 'UTC'));
+        $this->travelTo(Carbon::parse('2026-12-15 10:00:00', 'UTC'));
         $moderator = User::factory()->create(['role' => Role::Moderator]);
         $advert = Advert::factory()->published()->create();
         foreach ([['2026-11-30 18:59:59', '10.00'], ['2026-11-30 19:00:00', '300.00'], ['2026-12-31 18:59:59', '300.00'], ['2026-12-31 19:00:00', '10.00']] as [$created, $price]) {
